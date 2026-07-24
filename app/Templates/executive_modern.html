@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { display: flex; font-family: sans-serif; }
+        .sidebar { width: 30%; background: #4b4a78; color: white; padding: 20px; height: 100vh; }
+        .main { width: 70%; padding: 20px; }
+        h1 { font-size: 24px; }
+        a { color: #9ba35f; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h1>{{ name }}</h1>
+        <p>{{ title }}</p>
+        <p>Email: {{ email }}</p>
+        <p>Phone: {{ phone }}</p>
+        <a href="{{ linkedin }}">LinkedIn Profile</a>
+    </div>
+    <div class="main">
+        <h2>Professional Profile</h2>
+        <p>{{ summary }}</p>
+        <h2>Skills</h2>
+        <p>{{ skills }}</p>
+    </div>
+</body>
+</html>

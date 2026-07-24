@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Times New Roman', serif; padding: 40px; color: #333; }
+        .header { text-align: center; border-bottom: 2px solid #9b7d73; padding-bottom: 20px; }
+        h1 { color: #9b7d73; margin: 0; font-size: 32px; }
+        .contact { font-size: 13px; color: #555; margin-top: 10px; }
+        .section-title { color: #9b7d73; font-size: 18px; border-bottom: 1px solid #cdbbb4; margin-top: 20px; text-transform: uppercase; }
+        .item { margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ name }}</h1>
+        <p>{{ title }}</p>
+        <div class="contact">
+            {# Safely render contact details #}
+            {{ email }}{% if email and phone %} | {% endif %}{{ phone }}
+            {% if linkedin %}
+                <br><a href="{{ linkedin }}" style="color: #4b4a78;">LinkedIn Profile</a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="section-title">Professional Summary</div>
+    <p>{{ summary }}</p>
+    
+    <div class="section-title">Work Experience</div>
+    {% for exp in experiences %}
+        <div class="item">
+            <b>{{ exp.company }}</b> - {{ exp.role }} <br> 
+            <i>{{ exp.startDate }} - {{ exp.endDate }}</i>
+            <p>{{ exp.description }}</p>
+        </div>
+    {% endfor %}
+</body>
+</html>
